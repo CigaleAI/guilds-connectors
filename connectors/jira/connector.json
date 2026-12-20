@@ -1,0 +1,36 @@
+{
+  "slug": "jira",
+  "display_name": "Jira",
+  "endpoint": { "url": "https://mcp.atlassian.com/v2/mcp" },
+  "auth": {
+    "kind": "oauth",
+    "oauth": {
+      "strategy": "dynamic",
+      "scopes": [
+        "read:me",
+        "offline_access",
+        "read:jira:agent-interface",
+        "search:jira:agent-interface",
+        "write:jira:agent-interface"
+      ]
+    }
+  },
+  "description": "Search, read, create, and update work items in a Jira Cloud site, through Atlassian's Rovo MCP server.",
+  "limitations": "Jira Cloud only. Atlassian's Rovo MCP server also serves Confluence, Loom, and the Teamwork Graph; the login asks for Jira scopes only and their tools start Off. Creating, editing, transitioning, and commenting start Off. Jira delete and admin tools need an Atlassian admin to enable them and are not requested.",
+  "setup_hint": "An Atlassian organisation admin must first allow this box's address (https://<your box>/**) under Atlassian Administration → Rovo MCP server → Domain settings. Sign in with an Atlassian account that can see the site. Search and read stay On; turn on createJiraIssue, editJiraIssue, transitionJiraIssue, or addOrEditJiraIssueComment to let agents write.",
+  "policy": {
+    "default_off": [
+      "transition*",
+      "discover",
+      "execute*",
+      "*Confluence*",
+      "*TeamworkGraph*",
+      "*Loom*",
+      "search",
+      "getPeopleInfo",
+      "getWorkPortfolio",
+      "getWorkActivity",
+      "getCollaborators"
+    ]
+  }
+}
