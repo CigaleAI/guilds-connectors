@@ -1,0 +1,57 @@
+{
+  "slug": "gcp",
+  "display_name": "Google Cloud",
+  "auth": {
+    "kind": "token",
+    "fields": [{ "name": "service_account_key", "label": "Service account key (JSON)", "secret": true, "placeholder": "{ \"type\": \"service_account\", … }" }]
+  },
+  "description": "Check what runs in a Google Cloud project: list its Compute Engine VMs and Cloud SQL instances with their machine type and state, read one VM in detail, and query Cloud Logging.",
+  "limitations": "Read-only. No start, stop, resize, deploy, or configuration change. One project per login: the one the service account key belongs to. Compute Engine, Cloud SQL, and Cloud Logging only; at most 500 VMs and 500 log entries a call.",
+  "setup_hint": "Create a service account in the project for agents alone, grant it Compute Viewer, Cloud SQL Viewer, and Logs Viewer, then create a JSON key under IAM & Admin → Service Accounts → Keys and paste the whole file. The roles decide what agents read: grant no role that writes.",
+  "tools": [
+    {
+      "name": "list_instances",
+      "description": "List the Compute Engine VMs of the project: each one's name, zone, machine type, status (RUNNING, TERMINATED, …), internal and external IP, and creation time. Optional zone keeps one zone's. Use the name and zone with instance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "zone": { "type": "string", "description": "Keep the VMs of this zone, such as europe-west1-b. Default: every zone." }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instance",
+      "description": "Read one Compute Engine VM in detail: its status, machine type, CPU platform, IPs, when it last started and stopped, its disks with their size, how it is scheduled, and its labels and network tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "zone": { "type": "string", "description": "The VM's zone, from list_instances." },
+          "name": { "type": "string", "description": "The VM's name, from list_instances." }
+        },
+        "required": ["zone", "name"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_sql_instances",
+      "description": "List the Cloud SQL instances of the project: each one's name, database version, region, state (RUNNABLE, SUSPENDED, …), tier, disk size, availability, whether backups are on, and its IP addresses.",
+      "input_schema": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "logs",
+      "description": "Read the most recent Cloud Logging entries of the project, oldest first, a line each: time, severity, resource type, log, and text. filter is a Logging query, such as resource.type=\"gce_instance\", resource.type=\"cloudsql_database\", or textPayload:\"timeout\". Optional severity (the lowest to keep), start/end (ISO timestamps, default the last hour), and limit (default 100, max 500). A first line `earlier entries not shown` means the period holds more.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter": { "type": "string", "maxLength": 2000, "description": "A Cloud Logging query the entries must match. Default: every entry." },
+          "severity": { "type": "string", "enum": ["DEBUG", "INFO", "NOTICE", "WARNING", "ERROR", "CRITICAL", "ALERT", "EMERGENCY"], "description": "Keep entries of this severity and above." },
+          "start": { "type": "string", "description": "ISO timestamp the period starts at. Default: one hour ago." },
+          "end": { "type": "string", "description": "ISO timestamp the period ends at. Default: now." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 500, "description": "Entries to return, the most recent. Default 100." }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
