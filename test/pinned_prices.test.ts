@@ -271,6 +271,6 @@ test("state marks the prices unavailable when the hook fails", async () => {
     }),
   );
   assert.deepEqual(await failing.state(stateLogins(sealed("cg"))), {
-    prices: { unavailable: "quota exhausted" },
+    prices: { unavailable: "state hook failed" },
   });
 });
