@@ -1,0 +1,8 @@
+{
+  "slug": "healthvietnam",
+  "display_name": "Health Vietnam",
+  "endpoint": { "url": "https://healthvietnam.com/mcp" },
+  "auth": { "kind": "none" },
+  "description": "Evidence-based medical guides, WHO Asia-Pacific clinical and nutrition calculators (BMI, BMR, TDEE, eGFR, FIB-4, HOMA-IR, MAP), lab unit conversions, and a 15-language healthcare knowledge graph and directory.",
+  "limitations": "Read-only informational reference and methodology tools only (non-diagnostic). Do not send personally identifiable health information (PHI) to this public remote endpoint."
+}
